@@ -1,9 +1,13 @@
 ﻿using ConsoleSnakeGame;
 
-GameEngine engine = new GameEngine(40, 20);
+var engine = new GameEngine(40, 20);
+var renderer = new ConsoleRenderer(engine);
+renderer.DrawBorder();
+
 while (!engine.IsGameOver)
 {
     // 1. Обработка всех нажатий, накопившихся за тик
+    Console.CursorVisible = false;
     while (Console.KeyAvailable)
     {
 
@@ -26,7 +30,8 @@ while (!engine.IsGameOver)
                 case ConsoleKey.D:
                     engine.snake.ChangeDirecion(Direction.Right);
                     break;
-            
+                case ConsoleKey.Q:
+                return;
 
         }
 
@@ -36,8 +41,11 @@ while (!engine.IsGameOver)
     engine.Update();
 
     // 3. Отрисовка изменений на экране
-    //renderer.Render();
+    renderer.Render();
 
     // 4. Пауза между тиками (скорость игры)
     Thread.Sleep(150);
 }
+Console.SetCursorPosition(0, engine.Height + 1);
+Console.WriteLine($"Game Over! Score : {engine.Score}");
+Console.CursorVisible = true;
