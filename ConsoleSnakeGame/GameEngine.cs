@@ -9,7 +9,10 @@ namespace ConsoleSnakeGame
 {
     internal class GameEngine
     {
+        public string path = @"C:\Users\user\projects\algoritmes\myGame\ConsoleSnakeGame\ConsoleSnakeGame\RecordsFile\Record.txt";
+        //как бы path должен быть private + там типо это свойством , но мне так лень его инициализировать и делать с ним что то поэтому просто публик
         public int Score { get; private set; }
+        public string BestScore { get;  set; }
         private readonly Random _random = new();
         public Snake snake { get; private set; }
         public Point Food { get; private set; }

@@ -1,14 +1,16 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
-
+using System.IO;
 namespace ConsoleSnakeGame
 {
     internal class ConsoleRenderer
     {
         private readonly GameEngine _engine;
+        
         public void DrawBorder()
         {
             for (int i = 0; i < _engine.Width; i++)
@@ -51,7 +53,13 @@ namespace ConsoleSnakeGame
             Console.Write("*");
 
             Console.SetCursorPosition(0, _engine.Height);
-            Console.WriteLine($"Score: {_engine.Score}   ");
+            _engine.BestScore = File.ReadAllText(_engine.path);
+            if (_engine.BestScore == null || _engine.BestScore == "")
+            {
+                _engine.BestScore = "No record";
+            }
+            Console.WriteLine($"Score: {_engine.Score}   \tRecord : {_engine.BestScore}");
+            // не забыть по приколу ассинхронно запустить I + 10
         }
         public ConsoleRenderer(GameEngine engine) 
         {
