@@ -1,17 +1,21 @@
 ﻿using ConsoleSnakeGame;
-
-var engine = new GameEngine(40, 20);
-var renderer = new ConsoleRenderer(engine);
-renderer.DrawBorder();
-
-while (!engine.IsGameOver)
+Console.CursorVisible = false;
+bool playAgain = true;
+while(playAgain)
 {
-    Console.CursorVisible = false;
+    Console.Clear();
+    var engine = new GameEngine(40, 20);
+    var renderer = new ConsoleRenderer(engine);
+    renderer.DrawBorder();
+    bool isPaused = false;
 
-    while (Console.KeyAvailable)
+    while (!engine.IsGameOver)
     {
 
-            var key = Console.ReadKey(true).Key; 
+        while (Console.KeyAvailable)
+        {
+
+            var key = Console.ReadKey(true).Key;
             switch (key)
             {
                 case ConsoleKey.UpArrow:
@@ -31,33 +35,72 @@ while (!engine.IsGameOver)
                     engine.snake.ChangeDirecion(Direction.Right);
                     break;
                 case ConsoleKey.Q:
-                return;
+                    if (isPaused)
+                        engine.IsGameOver = true;
+                    break;
+                case ConsoleKey.P:
+                    if (!isPaused)
+                    {
+                        isPaused = true;
+                    }
+                    else
+                    {
+                        isPaused = false;
+                    }
+                    break;
 
+
+            }
+
+        }
+
+        //// Шаг игровой логики
+        //engine.Update();
+
+        //// Отрисовка изменений на экране
+        //renderer.Render();
+
+        //Пауза между тиками 
+        // потом как я понимаю нужно будет доработка
+        // чтобы было ускорение по мере роста счёта
+        if (!isPaused)
+        {
+            engine.Update();
+            renderer.Render();
+            Thread.Sleep(Math.Max(60, 150 - (engine.Score / 10) * 3));
+        }
+        else
+        {
+            Thread.Sleep(50);
         }
 
     }
 
-    // Шаг игровой логики
-    engine.Update();
-
-    // Отрисовка изменений на экране
-    renderer.Render();
-
-    //Пауза между тиками 
-    // потом как я понимаю нужно будет доработка
-    // чтобы было ускорение по мере роста счёта
-    Thread.Sleep(150);
-}
-Console.SetCursorPosition(0, engine.Height + 1);
-Console.WriteLine($"Game Over! Score : {engine.Score}");
-string content = File.ReadAllText(engine.path);
-int resulter;
-int.TryParse(content, out resulter);
-if (content == "" || resulter < engine.Score)
-{
-    File.WriteAllText(engine.path, engine.Score.ToString());
+    Console.SetCursorPosition(0, engine.Height + 1);
+    Console.WriteLine($"Game Over! Score : {engine.Score}");
+    string content = File.ReadAllText(engine.path);
+    int resulter;
+    int.TryParse(content, out resulter);
+    if (content == "" || resulter < engine.Score)
+    {
+        File.WriteAllText(engine.path, engine.Score.ToString());
+    }
+    while (Console.KeyAvailable)
+        Console.ReadKey(true);
+    Console.WriteLine("Press R to Restart or Q to Quit");
+    while (true)
+    {
+        var key = Console.ReadKey(true).Key;
+        if (key == ConsoleKey.R)
+        {
+            break;
+        }
+        else if (key == ConsoleKey.Q)
+        {
+            playAgain = false;
+            break;
+        }
+    }
 }
 
 Console.CursorVisible = true;
-
-

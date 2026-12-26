@@ -18,7 +18,7 @@ namespace ConsoleSnakeGame
         public Point Food { get; private set; }
         public int Width { get; private set; }
         public int Height { get; private set; }
-        public bool IsGameOver { get; private set; }
+        public bool IsGameOver { get;  set; }
         public GameEngine(int width, int height)
         {
             Width = width;
@@ -68,11 +68,16 @@ namespace ConsoleSnakeGame
                 snake.Grow();
                 Score += 10;
                 SpawnFood();
+                if(Score > 100)
+                {
+                    
+                }
             }
             else
             {
                 snake.Move();
             }
         }
+
     }
 }
