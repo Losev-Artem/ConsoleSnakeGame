@@ -67,7 +67,7 @@ while(playAgain)
         {
             engine.Update();
             renderer.Render();
-            Thread.Sleep(Math.Max(60, 150 - (engine.Score / 10) * 3));
+            Thread.Sleep(Math.Max(60, 150 - (engine.Score / 10) * 4));
         }
         else
         {
@@ -78,6 +78,7 @@ while(playAgain)
 
     Console.SetCursorPosition(0, engine.Height + 1);
     Console.WriteLine($"Game Over! Score : {engine.Score}");
+    Console.WriteLine("Press R to Restart or Q to Quit");
     string content = File.ReadAllText(engine.path);
     int resulter;
     int.TryParse(content, out resulter);
@@ -87,7 +88,7 @@ while(playAgain)
     }
     while (Console.KeyAvailable)
         Console.ReadKey(true);
-    Console.WriteLine("Press R to Restart or Q to Quit");
+    renderer.DrawGameOverGlitch(startX: 4, startY: 4);
     while (true)
     {
         var key = Console.ReadKey(true).Key;
